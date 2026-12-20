@@ -269,6 +269,7 @@ export interface FooterConfig {
   instagramUrl: string;
   phoneNumber: string;
   whatsappNumber: string;
+  address?: LocalizedText;
   privacyPolicy: LocalizedText;
   termsConditions: LocalizedText;
   footerBannerMediaId?: string;

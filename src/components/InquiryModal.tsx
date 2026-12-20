@@ -74,7 +74,7 @@ export function InquiryModal({
   const isHi = language === 'hi';
   const topicOptions = services.map((s) => pickLocalized(s.title, language));
   const formatOptions = [
-    ...packages.map((p) => `${pickLocalized(p.title, language)} (${p.priceDisplay})`),
+    ...packages.map((p) => pickLocalized(p.title, language)),
     urgentPackageTitle,
   ];
 

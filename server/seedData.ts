@@ -718,8 +718,8 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
       slug: 'one-to-one',
       title: { hi: 'वन-टू-वन परामर्श', en: 'One-to-one consultation' },
       subtitle: {
-        hi: 'ऑनलाइन या जयपुर, मुंबई अथवा दिल्ली में व्यक्तिगत आमने-सामने सत्र।',
-        en: 'A one-to-one session online or in person in Jaipur, Mumbai or Delhi.',
+        hi: 'ऑनलाइन या सीकर (राजस्थान, 332001), जयपुर, मुंबई अथवा दिल्ली में व्यक्तिगत आमने-सामने सत्र।',
+        en: 'A one-to-one session online or in person in Sikar, Rajasthan (332001), Jaipur, Mumbai or Delhi.',
       },
       coverageHeading: { hi: 'हम क्या चर्चा करेंगे', en: 'What we’ll cover' },
       featuresHi: [
@@ -754,8 +754,8 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
     priceDisplay: '₹51,000',
     ctaText: { hi: 'अत्यावश्यक परामर्श पूछें', en: 'Book urgent consultation' },
     footnote: {
-      hi: 'व्यक्तिगत सत्र जयपुर, मुंबई और दिल्ली में उपलब्ध हैं। अपना पसंदीदा माध्यम, शहर और समय साझा करें; टीम उपलब्धता की पुष्टि करेगी।',
-      en: 'In-person sessions are offered in Jaipur, Mumbai and Delhi. Share your preferred format, city and time; the team will confirm availability and booking details with you.',
+      hi: 'व्यक्तिगत सत्र सीकर, राजस्थान (332001) और जयपुर में उपलब्ध हैं। अपना पसंदीदा माध्यम, शहर और समय साझा करें; टीम उपलब्धता की पुष्टि करेगी।',
+      en: 'In-person sessions are offered in Sikar, Rajasthan (332001) & Jaipur. Share your preferred format, city and time; the team will confirm availability and booking details with you.',
     },
     imageMediaId: 'media-process-kundali',
     isActive: true,
@@ -1150,8 +1150,8 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
       id: 'faq-3',
       question: { hi: 'परामर्श का शुल्क कितना है?', en: 'What does a consultation cost?' },
       answer: {
-        hi: 'ऑडियो परामर्श ₹11,000, वीडियो परामर्श ₹15,000, और वन-टू-वन (ऑनलाइन या व्यक्तिगत) परामर्श ₹24,000 है। अत्यावश्यक प्राथमिकता परामर्श ₹51,000 में उपलब्ध है।',
-        en: 'Audio consultation is ₹11,000, Video consultation is ₹15,000, and One-to-one (online or in-person) is ₹24,000. Priority urgent consultations are ₹51,000.',
+        hi: 'परामर्श शुल्क आपके चुने गए माध्यम (ऑडियो, वीडियो या व्यक्तिगत) और आवश्यकता के अनुसार तय होता है। पूछताछ फ़ॉर्म सबमिट करने के बाद हमारी टीम आपको उपलब्धता और शुल्क का पूरा विवरण साझा करेगी।',
+        en: 'Consultation fees depend on the format you choose (audio, video, or in-person) and your requirements. Once you submit an inquiry, our team will share availability and fee details directly with you.',
       },
       displayOrder: 3,
       isActive: true,
@@ -1215,6 +1215,10 @@ export const SEED_SITE_CONTENT: SiteContentBundle = {
     instagramUrl: 'https://instagram.com',
     phoneNumber: '+91 98290 00108',
     whatsappNumber: '+91 98290 00108',
+    address: {
+      hi: 'सीकर, राजस्थान, 332001',
+      en: 'Sikar, Rajasthan, 332001',
+    },
     privacyPolicy: {
       hi: 'मनीष ज्योतिष में आपकी गोपनीयता सर्वोच्च है। पूछताछ फ़ॉर्म में साझा किया गया नाम, फ़ोन, ईमेल, जन्म तिथि, जन्म समय और व्यक्तिगत प्रश्न केवल आपकी कुंडली तैयारी और परामर्श समन्वय के लिए उपयोग किए जाते हैं। आपकी सहमति के बिना कोई भी विवरण किसी तीसरे पक्ष के साथ साझा नहीं किया जाता।',
       en: 'At Manish Astrology, your privacy is respected at every step. Contact details, birth information, and personal questions submitted via our inquiry form are used strictly to review your consultation request, prepare your chart context, and coordinate scheduling.',

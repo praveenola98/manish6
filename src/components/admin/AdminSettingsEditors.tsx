@@ -676,6 +676,18 @@ export function FooterSeoSettingsProfileEditors({
               onChange({ ...draft, footer: { ...draft.footer, copyrightText: v } })
             }
           />
+          <BilingualInput
+            label="Location / Address"
+            value={
+              draft.footer.address || {
+                hi: 'सीकर, राजस्थान, 332001',
+                en: 'Sikar, Rajasthan, 332001',
+              }
+            }
+            onChange={(v) =>
+              onChange({ ...draft, footer: { ...draft.footer, address: v } })
+            }
+          />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold mb-1">Phone Number</label>

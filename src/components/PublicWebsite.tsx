@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Calendar,
   ChevronDown,
+  MapPin,
   Menu,
   MessageCircle,
   Phone,
@@ -17,7 +18,6 @@ import type {
   SiteContentBundle,
 } from '../types/cms';
 import {
-  formatInrPrice,
   pickLocalized,
   sanitizeExternalUrl,
   sortAndFilterActive,
@@ -156,9 +156,7 @@ export function PublicWebsite({
     );
   }
 
-  const urgentLabel = `${pickLocalized(content.urgentPackage.title, language)} (${
-    content.urgentPackage.priceDisplay || formatInrPrice(content.urgentPackage.priceInr)
-  })`;
+  const urgentLabel = pickLocalized(content.urgentPackage.title, language);
 
   return (
     <div className="min-h-screen bg-[#FCF7EE] text-[#2A1400] flex flex-col overflow-x-clip">
@@ -266,7 +264,7 @@ export function PublicWebsite({
               href="#pricing"
               className="hover:text-[#79131E] transition-colors whitespace-nowrap shrink-0"
             >
-              {isHi ? 'शुल्क एवं पैकेज' : 'Packages'}
+              {isHi ? 'पैकेज' : 'Packages'}
             </a>
             <a
               href="#how-it-works"
@@ -318,7 +316,7 @@ export function PublicWebsite({
               {isHi ? 'परामर्श विषय' : 'Consultations'}
             </a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)}>
-              {isHi ? 'शुल्क एवं पैकेज' : 'Packages'}
+              {isHi ? 'पैकेज' : 'Packages'}
             </a>
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>
               {isHi ? 'प्रक्रिया' : 'How it works'}
@@ -626,29 +624,19 @@ export function PublicWebsite({
                           </div>
                         </div>
 
-                        <div className="space-y-3 pt-2 border-t border-[#F0E3CC]">
+                        <div className="pt-3 border-t border-[#F0E3CC] flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-2 text-xs text-[#6D5540]">
                             <span>{pickLocalized(pkg.durationLabel, language)}</span>
                             <span aria-hidden="true">·</span>
                             <span>{pickLocalized(pkg.modeLabel, language)}</span>
                           </div>
-                          <div className="flex items-center justify-between gap-3">
-                            <strong className="font-display text-2xl font-bold text-[#2A1400] tabular-nums">
-                              {pkg.priceDisplay || formatInrPrice(pkg.priceInr)}
-                            </strong>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openInquiryModal(
-                                  '',
-                                  `${title} (${pkg.priceDisplay || formatInrPrice(pkg.priceInr)})`
-                                )
-                              }
-                              className="rounded-full bg-[#79131E] hover:bg-[#5E0D16] px-4 py-2 text-xs font-semibold text-[#FCF7EE] transition-colors whitespace-nowrap shrink-0"
-                            >
-                              {pickLocalized(pkg.ctaText, language)}
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openInquiryModal('', title)}
+                            className="rounded-full bg-[#79131E] hover:bg-[#5E0D16] px-4 py-2 text-xs font-semibold text-[#FCF7EE] transition-colors whitespace-nowrap shrink-0"
+                          >
+                            {pickLocalized(pkg.ctaText, language)}
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -700,29 +688,19 @@ export function PublicWebsite({
                           </div>
                         </div>
 
-                        <div className="space-y-3 pt-4 border-t border-[#F0E3CC]">
+                        <div className="pt-4 border-t border-[#F0E3CC] flex flex-wrap items-center justify-between gap-4">
                           <div className="flex items-center gap-2 text-xs text-[#6D5540]">
                             <span>{pickLocalized(pkg.durationLabel, language)}</span>
                             <span aria-hidden="true">·</span>
                             <span>{pickLocalized(pkg.modeLabel, language)}</span>
                           </div>
-                          <div className="flex items-center justify-between gap-4">
-                            <strong className="font-display text-3xl font-bold text-[#2A1400] tabular-nums">
-                              {pkg.priceDisplay || formatInrPrice(pkg.priceInr)}
-                            </strong>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openInquiryModal(
-                                  '',
-                                  `${title} (${pkg.priceDisplay || formatInrPrice(pkg.priceInr)})`
-                                )
-                              }
-                              className="rounded-full bg-[#79131E] hover:bg-[#5E0D16] px-6 py-2.5 text-xs font-semibold text-[#FCF7EE] transition-colors whitespace-nowrap shrink-0"
-                            >
-                              {pickLocalized(pkg.ctaText, language)}
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openInquiryModal('', title)}
+                            className="rounded-full bg-[#79131E] hover:bg-[#5E0D16] px-6 py-2.5 text-xs font-semibold text-[#FCF7EE] transition-colors whitespace-nowrap shrink-0"
+                          >
+                            {pickLocalized(pkg.ctaText, language)}
+                          </button>
                         </div>
                       </div>
                     </article>
@@ -746,10 +724,6 @@ export function PublicWebsite({
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-4 shrink-0">
-                  <strong className="font-display text-3xl sm:text-4xl font-bold tabular-nums">
-                    {content.urgentPackage.priceDisplay ||
-                      formatInrPrice(content.urgentPackage.priceInr)}
-                  </strong>
                   <button
                     type="button"
                     onClick={() => openInquiryModal('', urgentLabel)}
@@ -1244,6 +1218,16 @@ export function PublicWebsite({
                 Instagram
               </a>
             </div>
+            <div className="flex items-start gap-1.5 text-xs font-medium text-[#5C4735]">
+              <MapPin className="w-3.5 h-3.5 text-[#79131E] mt-0.5 shrink-0" aria-hidden="true" />
+              <span>
+                {content.footer.address
+                  ? pickLocalized(content.footer.address, language)
+                  : isHi
+                    ? 'सीकर, राजस्थान, 332001'
+                    : 'Sikar, Rajasthan, 332001'}
+              </span>
+            </div>
           </div>
 
           <nav aria-label={pickLocalized(content.footer.exploreHeading, language)} className="md:col-span-3 space-y-2.5 text-sm">
@@ -1254,7 +1238,7 @@ export function PublicWebsite({
               {isHi ? 'परामर्श विषय' : 'Consultations'}
             </a>
             <a href="#pricing" className="block hover:text-[#79131E]">
-              {isHi ? 'शुल्क एवं पैकेज' : 'Pricing'}
+              {isHi ? 'पैकेज' : 'Packages'}
             </a>
             <a href="#how-it-works" className="block hover:text-[#79131E]">
               {isHi ? 'प्रक्रिया' : 'How it works'}
